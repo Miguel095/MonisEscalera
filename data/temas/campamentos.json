@@ -1,0 +1,158 @@
+{
+  "id": "campamentos",
+  "titulo": "Campamentos",
+  "asignatura": "Recorrido de un día en un campamento comparando las diferencias entre el Urbano y el Pernocta",
+  "bloques": [
+    {
+      "id": "comparativa",
+      "tipo": "tabla",
+      "titulo": "Diferencias básicas entre Urbano y Pernocta",
+      "columnas": ["Característica", "Campamento urbano", "Campamento pernocta"],
+      "filas": [
+        [
+          "Descanso y sueño",
+          "Tanto monis como acampados vuelven a casa a dormir.",
+          "Convivencia continuada en acampados/El equipo suele dormir unas 4-5 horas."
+        ],
+        [
+          "Edad habitual",
+          "Más frecuente hasta los 12 años.",
+          "Habitual entre los 6 y los 17 años."
+        ],
+        [
+          "Entorno",
+          "Colegios o espacios cercanos a las familias.",
+          "Suelen ser zonas más alejadas y rurales."
+        ],
+        [
+          "Objetivos",
+          "Centrado en conciliación familiar(horarios).",
+          "Convivencia e higiene"
+        ],
+        [
+          "Piojos",
+          "No se pueden tratar ni identificar piojos por normativa.",
+          "Sí se tratan piojos en pernocta, siempre solo a quien los tenga."
+        ]
+      ]
+    },
+    {
+      "id": "fases-urbano",
+      "tipo": "secuencia",
+      "titulo": "Recorrido de jornada — Campamento urbano",
+      "items": [
+        {
+          "fase": "Entrada (~9:00)",
+          "nota": "Control de despedidas y pase de lista estricto para evitar ausencias o intrusos. Algunos programas ofrecen horario ampliado previo para facilitar la conciliación."
+        },
+        {
+          "fase": "Asamblea",
+          "nota": "Reunión inicial del grupo. El primer día sirve para repartir grupos (edades, habitaciones si aplica), fijar normas de convivencia y hacer juegos de presentación. En días siguientes, se explica el plan del día. Admite lectura del buzón cotillón aunque también puede pasarse por la noche."
+        },
+        {
+          "fase": "Actividad de mañana",
+          "nota": "Dinámica preferiblemente dirigida por el equipo para activar al grupo y romper la inercia inicial."
+        },
+        {
+          "fase": "Tiempo libre",
+          "nota": "Espacio de ocio controlado; el equipo aprovecha para recoger el material usado y preparar la siguiente actividad si es necesario."
+        },
+        {
+          "fase": "Comida (si hay tarde)",
+          "nota": "Control de listas, alergias, orden del espacio y nivel de ruido. La medicación suele concentrarse en el desayuno, pero se administra en cualquier comida si corresponde y siempre el enfermero o el responsable quien las administra."
+        },
+        {
+          "fase": "Siesta o tiempo libre",
+          "nota": "Según el proyecto, la siesta puede ser voluntaria, obligatoria o no existir. En todo caso se habilitan zonas no dirigidas con juegos o entretenimientos bajo supervisión."
+        },
+        {
+          "fase": "Baño (opcional)",
+          "nota": "Piscina, playa, poza o aire libre para ventilar al grupo. Es una de las franjas con mayor riesgo de accidentes por lo que hay que andar con mil ojos."
+        },
+        {
+          "fase": "Actividad de tarde",
+          "nota": "Segunda dinámica o taller dirigido."
+        },
+        {
+          "fase": "Salida",
+          "nota": "Entrega únicamente a contactos autorizados. Si acude otra persona, hace falta autorización por escrito de un contacto autorizado (si llega por mensaje, guardar captura para cubrirte las espaldas). En caso de que haya respuesta por parte del contacto te debes quedar con el menos hasta que llegue; en caso de que no haya respuesta de ninguno de los contactos se llama a los Agentes Tutores de la zona."
+        }
+      ]
+    },
+    {
+      "id": "fases-pernocta",
+      "tipo": "secuencia",
+      "titulo": "Recorrido de jornada — Campamento pernocta",
+      "items": [
+        {
+          "fase": "Levantarse",
+          "nota": "Calcular con antelación el margen del equipo (ducha propia, reunión de mañana o preparación del desayuno si toca) antes de despertar a quienes acampan."
+        },
+        {
+          "fase": "Desayuno",
+          "nota": "Control de listas, alergias, orden del espacio y nivel de ruido. La medicación suele concentrarse en el desayuno, pero se administra en cualquier comida si corresponde y siempre el enfermero o el responsable quien las administra."
+        },
+        {
+          "fase": "El guarrímetro",
+          "nota": "Rutina de higiene básica: dientes, ducha (si es matinal) y desodorante. Aquí se abordan crisis de piojos cuando toca, aplicando tratamiento solo a quien tenga."
+        },
+        {
+          "fase": "Asamblea",
+          "nota": "Reunión inicial del grupo. El primer día sirve para repartir grupos (edades, habitaciones si aplica), fijar normas de convivencia y hacer juegos de presentación. En días siguientes, se explica el plan del día. Admite lectura del buzón cotillón aunque también puede pasarse por la noche."
+        },
+        {
+          "fase": "Actividad de mañana",
+          "nota": "Dinámica preferiblemente dirigida por el equipo para activar al grupo y romper la inercia inicial."
+        },
+        {
+          "fase": "Tiempo libre",
+          "nota": "Espacio de ocio controlado; el equipo aprovecha para recoger el material usado y preparar la siguiente actividad si es necesario."
+        },
+        {
+          "fase": "Comida (si hay tarde)",
+          "nota": "Control de listas, alergias, orden del espacio y nivel de ruido. La medicación suele concentrarse en el desayuno, pero se administra en cualquier comida si corresponde y siempre el enfermero o el responsable quien las administra."
+        },
+        {
+          "fase": "Siesta o tiempo libre",
+          "nota": "Según el proyecto, la siesta puede ser voluntaria, obligatoria o no existir. En todo caso se habilitan zonas no dirigidas con juegos o entretenimientos bajo supervisión."
+        },
+        {
+          "fase": "Baño (opcional)",
+          "nota": "Piscina, playa, poza o aire libre para ventilar al grupo. Es una de las franjas con mayor riesgo de accidentes por lo que hay que andar con mil ojos."
+        },
+        {
+          "fase": "Actividad de tarde",
+          "nota": "Segunda dinámica o taller dirigido."
+        },
+        {
+          "fase": "Duchas",
+          "nota": "Franja de alta fricción y mayor probabilidad de conflictos. Conviene tener a todo el equipo operativo y dos personas adultas por ducha para supervisar, actuar o respaldar hechos ante cualquier tipo de violencia (entre iguales o en cualquier dirección). En caso de violencia se informa a la persona encargada, pedir ayuda en caso de necesitarlo y sobretodo seguir el protocolo del campamento"
+        },
+        {
+          "fase": "Cena",
+          "nota": "Mismo control de asistencia, alergias, medicación, orden y ruido."
+        },
+        {
+          "fase": "Velada",
+          "nota": "Juegos nocturnos, buzón cotillón si no se leyó antes y espacios de reflexión si hubo conflictos que trabajar."
+        },
+        {
+          "fase": "Reunión de equipo",
+          "nota": "Con el grupo ya recogido y dormido, se planifica el día siguiente y se trasladan observaciones o incidencias relevantes a coordinación."
+        }
+      ]
+    },
+    {
+      "id": "protocolos-criticos",
+      "tipo": "lista",
+      "titulo": "Protocolos y criterios de respaldo",
+      "items": [
+        "Recogidas y retrasos: si no aparece la familia, se llama al primer contacto, luego al segundo y así sucesivamente. El agente tutor (especializado en menores) solo acude ante abandono real (nadie responde). Si alguien contesta y tarda 1 o 2 horas, la responsabilidad sigue siendo del equipo (sin horas extra pagadas; si se repite, valorar baja del programa con coordinación por abuso de los servicios).",
+        "Violencias y conflictos: activar el protocolo del campamento y avisar cuanto antes a la persona especializada o referente. Pedir ayuda siempre.",
+        "Móviles y privacidad: evitar pantallas en lo posible o requisarlas según normas. Llamadas semanales en un teléfono común o por turnos. Recordad que está prohibido difundir imágenes de menores: dejar claro que el uso es solo para contactar con familia o amistades.",
+        "Muda de reserva en pernocta: guardar al inicio una muda limpia de cada participante (sobre todo en edades más pequeñas) para garantizar una vuelta a casa en condiciones decentes.",
+        "Caca y pudor: normalizar ir al baño para quitar vergüenza. Si hay bloqueo por pudor, facilitar un espacio puntual haciendo guardia en la puerta para que no entre nadie; si es estreñimiento, valorar pautas adecuadas (fruta, hidratación o apoyo de coordinación según protocolo)."
+      ]
+    }
+  ]
+}

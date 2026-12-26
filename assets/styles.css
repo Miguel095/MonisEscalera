@@ -1,0 +1,129 @@
+:root {
+  --bg: #0f0d0e;
+  --surface: #181416;
+  --surface-elevated: #221b1f;
+  --text: #f3ecee;
+  --muted: #b5a3a9;
+  --accent: #b91c3c;        
+  --accent-hover: #d42649;
+  --accent-soft: rgba(185, 28, 60, 0.18);
+  --border: #32262b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.25rem;
+  background: rgba(24, 20, 22, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--text);
+  letter-spacing: 0.01em;
+}
+
+.brand::before {
+  content: "● ";
+  color: var(--accent-hover);
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.menu__btn {
+  padding: 0.5rem 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-elevated);
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.menu__btn:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.menu__btn[aria-current="page"] {
+  background: var(--accent);
+  border-color: var(--accent-hover);
+  color: #fff;
+  font-weight: 600;
+}
+
+#app {
+  max-width: 900px;
+  margin: 1.5rem auto;
+  padding: 0 1.25rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+  padding: 1.35rem;
+}
+
+.card h1 {
+  margin-top: 0;
+  font-size: 1.45rem;
+}
+
+.card p {
+  margin-bottom: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.bloque {
+  max-width: 72ch;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.secuencia > li,
+.bloque > ul > li {
+  margin-bottom: 1.15rem;
+  line-height: 1.65;
+}
+
+.subpuntos {
+  margin-top: 0.45rem;
+  padding-left: 1.2rem;
+  color: var(--muted);
+}
+
+.subpuntos li {
+  margin-bottom: 0.35rem;
+}
+
+.tabla th,
+.tabla td {
+  padding: 0.85rem 0.95rem;
+  line-height: 1.5;
+}
