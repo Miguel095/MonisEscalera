@@ -4,6 +4,16 @@ import { VistaTemario } from "./ui/VistaTemario.js";
 import { VistaJuegos } from "./ui/VistaJuegos.js";
 import { Tema } from "./models/Tema.js";
 import { Juego } from "./models/Juego.js";
+import { SelectorTema } from "./ui/SelectorTema.js";
+
+const TEMAS_COLOR = [
+  { id: "carmesi", nombre: "Carmesí" },
+  { id: "morado", nombre: "Morado" },
+  { id: "verde", nombre: "Verde" },
+  { id: "mar", nombre: "Mar" },
+  { id: "ambar", nombre: "Ámbar" },
+  { id: "dia", nombre: "Día" }
+];
 
 class App {
   constructor() {
@@ -33,13 +43,17 @@ class App {
       label: v.id === "aportar" ? "Añadir juego" : v.titulo.split(" ")[0],
       hash: `#${v.id}`
     }));
+    this.selectorTema = new SelectorTema(
+      document.getElementById("selector-tema"),
+      TEMAS_COLOR
+    );
 
     this.menu = new Menu(this.menuEl, opcionesMenu, (id) => this.irA(id));
   }
 
   async iniciar() {
     window.addEventListener("hashchange", () => this.sincronizarRuta());
-
+    this.selectorTema.render();
     // 1. Cargar índice de temas
     try {
       const res = await fetch("./data/temas.json");
@@ -64,7 +78,7 @@ class App {
     } catch (err) {
       this.vistaJuegos.setError(err.message);
     }
-
+    
     await this.sincronizarRuta();
   }
 

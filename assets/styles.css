@@ -1,13 +1,73 @@
 :root {
-  --bg: #0f0d0e;
-  --surface: #181416;
-  --surface-elevated: #221b1f;
-  --text: #f3ecee;
-  --muted: #b5a3a9;
-  --accent: #b91c3c;        
-  --accent-hover: #d42649;
-  --accent-soft: rgba(185, 28, 60, 0.18);
-  --border: #32262b;
+  --bg: #14080c;
+  --surface: #220d14;
+  --surface-elevated: #33131e;
+  --text: #fff0f4;
+  --muted: #d4a6b3;
+  --accent: #e11d48;
+  --accent-hover: #fb7185;
+  --accent-soft: rgba(225, 29, 72, 0.25);
+  --border: #5c1d32;
+}
+
+:root[data-tema="morado"] {
+  --bg: #11091d;
+  --surface: #1d1030;
+  --surface-elevated: #2c1849;
+  --text: #f5efff;
+  --muted: #c2aee3;
+  --accent: #9333ea;
+  --accent-hover: #c084fc;
+  --accent-soft: rgba(147, 51, 234, 0.26);
+  --border: #4f257d;
+}
+
+:root[data-tema="verde"] {
+  --bg: #071710;
+  --surface: #0d261b;
+  --surface-elevated: #153b2a;
+  --text: #e9fff4;
+  --muted: #9ad1b6;
+  --accent: #10b981;
+  --accent-hover: #34d399;
+  --accent-soft: rgba(16, 185, 129, 0.24);
+  --border: #1e5c40;
+}
+
+:root[data-tema="mar"] {
+  --bg: #061322;
+  --surface: #0b2138;
+  --surface-elevated: #123354;
+  --text: #eaf6ff;
+  --muted: #9cc6e8;
+  --accent: #0284c7;
+  --accent-hover: #38bdf8;
+  --accent-soft: rgba(2, 132, 199, 0.25);
+  --border: #1b4f7d;
+}
+
+:root[data-tema="ambar"] {
+  --bg: #191005;
+  --surface: #291a08;
+  --surface-elevated: #3d270d;
+  --text: #fff5e6;
+  --muted: #e0be94;
+  --accent: #ea580c;
+  --accent-hover: #fb923c;
+  --accent-soft: rgba(234, 88, 12, 0.25);
+  --border: #6e3b12;
+}
+
+:root[data-tema="dia"] {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-elevated: #e2e8f0;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #1d4ed8;
+  --accent-hover: #2563eb;
+  --accent-soft: rgba(29, 78, 216, 0.14);
+  --border: #cbd5e1;
 }
 
 * { box-sizing: border-box; }
@@ -213,4 +273,14 @@ body {
 .juego-autor {
   font-size: 0.85rem;
   opacity: 0.8;
+}
+
+.tema-select {
+  padding: 0.45rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--text);
+  font-size: 0.9rem;
+  cursor: pointer;
 }
