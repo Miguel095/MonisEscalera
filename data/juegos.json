@@ -2,7 +2,7 @@
   "juegos": [
     {
       "id": "plantilla",
-      "archivo": "./data/juegos/_plantilla.json"
+      "archivo": "./data/juegos/plantilla.json"
     }
   ]
 }
