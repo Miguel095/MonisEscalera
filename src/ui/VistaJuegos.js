@@ -121,7 +121,7 @@ export class VistaJuegos extends Vista {
       const btnCopiar = document.createElement("button");
       btnCopiar.type = "button";
       btnCopiar.className = "tema-pill";
-      btnCopiar.textContent = "Copiar WhatsApp";
+      btnCopiar.textContent = "Copiar Apuntes";
       btnCopiar.addEventListener("click", async () => {
         await navigator.clipboard?.writeText(juego.aTextoWhatsApp());
         btnCopiar.textContent = "¡Copiado!";
