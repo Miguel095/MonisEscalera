@@ -1,0 +1,24 @@
+{
+  "id": "nombre-del-juego-en-minusculas",
+  "nombre": "Nombre del juego",
+  "autor": "Nombre de quien lo aporta",
+  "objetivos": [
+    "Objetivo 1 (ej. fomentar la escucha activa)"
+  ],
+  "espacio": "interior",
+  "dinamicasATrabajar": [
+    "cooperación",
+    "presentación"
+  ],
+  "materiales": [
+    "pelota blanda"
+  ],
+  "edadRecomendada": "8-12",
+  "descripcionDetallada": "Contexto del juego, qué se busca y cómo encaja en el campamento.",
+  "explicacionJuegoRecomendada": "Cómo contárselo al grupo de forma rápida, clara y concisa.",
+  "numeroJugadores": "10-30",
+  "duracionEsperadaMin": 15,
+  "variaciones": [
+    "Variante sin material o para grupos más pequeños."
+  ]
+}

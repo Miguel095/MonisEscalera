@@ -154,3 +154,63 @@ body {
 .error-msg {
   color: #ff8fa3;
 }
+.juegos-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.juegos-filtros input,
+.juegos-filtros select {
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--text);
+  font-size: 0.92rem;
+}
+
+.juegos-filtros input {
+  flex: 1 1 220px;
+}
+
+.juegos-lista {
+  display: grid;
+  gap: 1rem;
+}
+
+.juego-card {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.15rem;
+}
+
+.juego-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.juego-card h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.juego-detalles {
+  margin-top: 0.65rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.juego-detalles strong {
+  color: var(--text);
+}
+
+.juego-autor {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}

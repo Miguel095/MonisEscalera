@@ -1,7 +1,9 @@
 import { Menu } from "./ui/Menu.js";
 import { VistaPlaceholder } from "./ui/Vista.js";
 import { VistaTemario } from "./ui/VistaTemario.js";
+import { VistaJuegos } from "./ui/VistaJuegos.js";
 import { Tema } from "./models/Tema.js";
+import { Juego } from "./models/Juego.js";
 
 class App {
   constructor() {
@@ -14,10 +16,16 @@ class App {
       location.hash = `#temario/${temaId}`;
     });
 
+    this.vistaJuegos = new VistaJuegos("juegos", "Juegos y dinámicas");
+
     this.vistas = [
       this.vistaTemario,
-      new VistaPlaceholder("juegos", "Juegos y dinámicas", "Aquí irá el catálogo filtrable de juegos."),
-      new VistaPlaceholder("aportar", "Añadir juego", "Aquí irá la plantilla para documentar los juegos de clase.")
+      this.vistaJuegos,
+      new VistaPlaceholder(
+        "aportar",
+        "Añadir juego",
+        "Aquí irá la plantilla para documentar los juegos de clase."
+      )
     ];
 
     const opcionesMenu = this.vistas.map((v) => ({
@@ -32,6 +40,7 @@ class App {
   async iniciar() {
     window.addEventListener("hashchange", () => this.sincronizarRuta());
 
+    // 1. Cargar índice de temas
     try {
       const res = await fetch("./data/temas.json");
       if (!res.ok) throw new Error(`No se pudo cargar temas.json (${res.status})`);
@@ -40,6 +49,20 @@ class App {
       this.vistaTemario.setIndice(this.indiceTemas);
     } catch (err) {
       this.vistaTemario.setError(err.message);
+    }
+
+    // 2. Cargar índice de juegos y cada JSON
+    try {
+      const resJ = await fetch("./data/juegos.json");
+      if (!resJ.ok) throw new Error(`No se pudo cargar juegos.json (${resJ.status})`);
+      const dataJ = await resJ.json();
+      const entradas = Array.isArray(dataJ.juegos) ? dataJ.juegos : [];
+      const juegos = await Promise.all(
+        entradas.map((e) => Juego.desdeUrl(e.archivo))
+      );
+      this.vistaJuegos.setJuegos(juegos);
+    } catch (err) {
+      this.vistaJuegos.setError(err.message);
     }
 
     await this.sincronizarRuta();
@@ -62,23 +85,22 @@ class App {
     this.menu.render(vista.id);
 
     if (vista.id === "temario" && this.indiceTemas.length > 0) {
-      const entrada = this.indiceTemas.find((t) => t.id === subId) ?? this.indiceTemas[0];
+      const entrada =
+        this.indiceTemas.find((t) => t.id === subId) ?? this.indiceTemas[0];
 
       if (this.cacheTemas.has(entrada.id)) {
         this.vistaTemario.setTema(this.cacheTemas.get(entrada.id));
+      } else {
+        this.vistaTemario.setCargando(entrada.id);
         vista.render(this.appEl);
-        return;
-      }
 
-      this.vistaTemario.setCargando(entrada.id);
-      vista.render(this.appEl);
-
-      try {
-        const tema = await Tema.desdeUrl(entrada.archivo);
-        this.cacheTemas.set(entrada.id, tema);
-        this.vistaTemario.setTema(tema);
-      } catch (err) {
-        this.vistaTemario.setError(err.message);
+        try {
+          const tema = await Tema.desdeUrl(entrada.archivo);
+          this.cacheTemas.set(entrada.id, tema);
+          this.vistaTemario.setTema(tema);
+        } catch (err) {
+          this.vistaTemario.setError(err.message);
+        }
       }
     }
 
