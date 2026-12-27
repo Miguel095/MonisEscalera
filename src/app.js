@@ -12,7 +12,8 @@ const TEMAS_COLOR = [
   { id: "verde", nombre: "Verde" },
   { id: "mar", nombre: "Mar" },
   { id: "ambar", nombre: "Ámbar" },
-  { id: "dia", nombre: "Día" }
+  { id: "dia", nombre: "Día" },
+  { id: "purpurina", nombre: "Purpurina"}
 ];
 
 class App {
