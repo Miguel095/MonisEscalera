@@ -101,6 +101,9 @@ export class VistaTemario extends Vista {
     box.appendChild(h2);
 
     if (bloque.tipo === "tabla") {
+      const scrollWrap = document.createElement("div");
+      scrollWrap.className = "tabla-scroll";
+
       const table = document.createElement("table");
       table.className = "tabla";
 
@@ -125,7 +128,10 @@ export class VistaTemario extends Vista {
         tbody.appendChild(tr);
       }
       table.appendChild(tbody);
-      box.appendChild(table);
+
+      scrollWrap.appendChild(table);
+      box.appendChild(scrollWrap);
+      
     } else if (bloque.tipo === "secuencia") {
       const ol = document.createElement("ol");
       ol.className = "secuencia";

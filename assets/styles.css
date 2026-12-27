@@ -70,7 +70,9 @@
   --border: #cbd5e1;
 }
 
-* { box-sizing: border-box; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -79,6 +81,7 @@ body {
   color: var(--text);
 }
 
+/* Barra superior */
 .topbar {
   position: sticky;
   top: 0;
@@ -89,7 +92,7 @@ body {
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.85rem 1.25rem;
-  background: rgba(24, 20, 22, 0.92);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
 }
@@ -106,19 +109,36 @@ body {
   color: var(--accent-hover);
 }
 
-.menu {
+.menu,
+.temario-bar,
+.juegos-filtros {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
 }
 
-.menu__btn {
-  padding: 0.5rem 0.95rem;
+.juegos-filtros {
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.temario-bar {
+  margin-bottom: 1rem;
+}
+
+/* Botones y controles compartidos */
+.menu__btn,
+.tema-pill,
+.tema-select {
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface-elevated);
   color: var(--muted);
   cursor: pointer;
+}
+
+.menu__btn {
+  padding: 0.5rem 0.95rem;
   font-size: 0.95rem;
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
@@ -135,10 +155,48 @@ body {
   font-weight: 600;
 }
 
+.tema-pill {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.88rem;
+}
+
+.tema-pill[aria-pressed="true"] {
+  border-color: var(--accent-hover);
+  background: var(--accent-soft);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.tema-select {
+  padding: 0.45rem 0.7rem;
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.juegos-filtros input,
+.juegos-filtros select {
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--text);
+  font-size: 0.92rem;
+}
+
+.juegos-filtros input {
+  flex: 1 1 220px;
+}
+
+/* Contenedores principales */
 #app {
   max-width: 900px;
   margin: 1.5rem auto;
   padding: 0 1.25rem;
+}
+
+.card,
+.bloque {
+  min-width: 0;
 }
 
 .card {
@@ -159,6 +217,7 @@ body {
   color: var(--muted);
   line-height: 1.55;
 }
+
 .bloque {
   max-width: 72ch;
   margin-top: 2rem;
@@ -182,59 +241,57 @@ body {
   margin-bottom: 0.35rem;
 }
 
-.tabla th,
-.tabla td {
-  padding: 0.85rem 0.95rem;
-  line-height: 1.5;
-}
-.temario-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
-}
-
-.tema-pill {
-  padding: 0.35rem 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--surface-elevated);
-  color: var(--muted);
-  cursor: pointer;
-  font-size: 0.88rem;
-}
-
-.tema-pill[aria-pressed="true"] {
-  border-color: var(--accent-hover);
-  background: var(--accent-soft);
-  color: var(--text);
-  font-weight: 600;
-}
-
 .error-msg {
-  color: #ff8fa3;
-}
-.juegos-filtros {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-bottom: 1.25rem;
+  color: var(--accent-hover);
 }
 
-.juegos-filtros input,
-.juegos-filtros select {
-  padding: 0.5rem 0.75rem;
-  border-radius: 8px;
+:root[data-tema="dia"] .error-msg {
+  color: #b91c1c;
+}
+
+/* Tablas con desplazamiento horizontal en móvil */
+.tabla-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border: 1px solid var(--border);
-  background: var(--surface-elevated);
-  color: var(--text);
-  font-size: 0.92rem;
+  border-radius: 0.75rem;
+  background: var(--surface);
 }
 
-.juegos-filtros input {
-  flex: 1 1 220px;
+.tabla-scroll .tabla {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  margin: 0;
 }
 
+.tabla-scroll th,
+.tabla-scroll td {
+  padding: 0.65rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.5;
+  border-bottom: 1px solid var(--border);
+}
+
+@media (max-width: 640px) {
+  .tabla-scroll th:first-child,
+  .tabla-scroll td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--surface-elevated);
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.25);
+  }
+
+  .tabla-scroll thead th:first-child {
+    z-index: 2;
+  }
+}
+
+/* Catálogo de juegos */
 .juegos-lista {
   display: grid;
   gap: 1rem;
@@ -273,20 +330,4 @@ body {
 .juego-autor {
   font-size: 0.85rem;
   opacity: 0.8;
-}
-
-.tema-select {
-  padding: 0.45rem 0.7rem;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--surface-elevated);
-  color: var(--text);
-  font-size: 0.9rem;
-  cursor: pointer;
-}
-.form-indice-ayuda {
-  margin: 0.65rem 0 0;
-  color: var(--muted);
-  font-size: 0.85rem;
-  word-break: break-word;
 }
