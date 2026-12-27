@@ -3,7 +3,7 @@
     {
       "id": "campamentos",
       "titulo": "Campamentos",
-      "asignatura": "Urbano vs. Pernocta",
+      "asignatura": "Urbano y Pernocta",
       "archivo": "./data/temas/campamentos.json"
     },
     {
@@ -11,6 +11,11 @@
       "titulo": "Integración social",
       "asignatura": "Necesidades básicas y protocolos",
       "archivo": "./data/temas/integracion-social.json"
-    }
+    },
+    { 
+      "id": "inteligencia-emocional",
+      "titulo": "Inteligencia emocional", 
+      "asignatura": "Muros, herramientas y emociones",
+      "archivo": "./data/temas/inteligencia-emocional.json" }
   ]
 }

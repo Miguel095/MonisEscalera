@@ -150,7 +150,12 @@ export class VistaTemario extends Vista {
         ol.appendChild(li);
       }
       box.appendChild(ol);
-    } else {
+    } else if (bloque.tipo === "parrafo") {
+      const p = document.createElement("p");
+      p.textContent = bloque.texto ?? bloque.contenido ?? "";
+      box.appendChild(p);
+    }
+      else {
       const ul = document.createElement("ul");
       for (const item of bloque.items ?? []) {
         const li = document.createElement("li");

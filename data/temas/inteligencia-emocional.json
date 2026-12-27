@@ -1,0 +1,88 @@
+{
+  "id": "inteligencia-emocional",
+  "titulo": "Inteligencia emocional",
+  "resumen": "Muros de comunicación en acampados y monitores, herramientas positivas de acompañamiento y lectura/intervención en 7 emociones clave.",
+  "bloques": [
+    {
+      "tipo": "parrafo",
+      "titulo": "Enfoque general",
+      "texto": "Existen muros de comunicación que dificultan detectar y tratar emociones. Pueden aparecer tanto en los acampados al reaccionar como en los monitores al intervenir. Priorizar el acompañamiento frente a la solución rápida es clave, especialmente con gente joven."
+    },
+    {
+      "tipo": "lista",
+      "titulo": "Muros de comunicación",
+      "items": [
+        "Aconsejar demasiado: acompañar pesa más que buscar soluciones; opinar en exceso suele distanciar a la juventud. Ojo con usar la 'sinceridad' como excusa para no sostener las emociones de los demás.",
+        "El juicio: es una herramienta natural de supervivencia, pero debe usarse como escucha introspectiva (observar qué activa el juicio en uno mismo) sin proyectarlo sobre la persona juzgada ni condicionar el trato.",
+        "Mister Wonderful: el positivismo obligatorio cansa, genera una máscara falsa y resta credibilidad al apoyo. El humor puede ser escudo social ante la aceptación; no hay que capar la vulnerabilidad infantil.",
+        "Minimizar los problemas: aunque parezcan pequeños desde fuera, en el universo de quien los vive son inmensos. Cuidado con confundirlo con el victimismo (escudo social para buscar protección o apoyo); hay que revisar intenciones y necesidades reales.",
+        "El 'Pues yo': hablar de uno mismo puede crear vínculo por comparación puntual, pero nunca debe robar el foco cuando alguien se abre.",
+        "Sobreprotección: mostrarse empático ayuda, pero una vulnerabilidad excesiva puede hacer que la persona calle necesidades para no 'cargar' o proteger al monitor."
+      ]
+    },
+    {
+      "tipo": "lista",
+      "titulo": "Herramientas positivas para derrumbar muros",
+      "items": [
+        "Escucha activa corporal (sin invadir), contacto visual y mostrar interés genuino.",
+        "Feedback y retroalimentación claros.",
+        "Preguntar necesidades: informa al monitor y, sobre todo, activa la reflexión de la persona sobre señales y recursos emocionales.",
+        "Entorno adecuado: limpieza, tono cálido, espacio íntimo, estabilidad emocional y corporal, y ponerse a su altura."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Emociones",
+      "columnas": [
+        "Emoción",
+        "Señales / manifestación",
+        "Mensaje / función",
+        "Cómo intervenir / matices"
+      ],
+      "filas": [
+        [
+          "Alegría",
+          "Rasgos abiertos y conducta ciega por el confort.",
+          "Confort y comodidad.",
+          "Casi siempre positiva; no suele requerir mediación."
+        ],
+        [
+          "Tristeza",
+          "Cuerpo introspectivo, cabeza agachada, decaimiento, movimientos leves; puede asociarse a soledad.",
+          "Pérdida; clave para entender qué es importante para uno.",
+          "Acompañar y apoyar creando vínculo y conexión."
+        ],
+        [
+          "Vergüenza",
+          "Cubrir zonas vulnerables (entrepierna, estómago, palmas), evitar contacto o 'huir hacia adelante' buscando control.",
+          "Miedo al rechazo social.",
+          "Confianza, seguridad y respeto."
+        ],
+        [
+          "Ira / enfado",
+          "Cuerpo expuesto y abierto pero tenso, instinto y movimiento.",
+          "Transgresión o límites superados que piden protección.",
+          "Afirmación y cuidado. El enfado suele estar justificado (evitar escalar a ira sin caparlo). Es la emoción más seductora porque 'nos da la razón' y tiende al posicionamiento."
+        ],
+        [
+          "Asco",
+          "Aversión, intuición, rechazo corporal e incomodidad.",
+          "Disconformidad o rechazo claro.",
+          "Espacio y protección. Tiende a la negociación; válido entrar si se entienden las necesidades de ambas partes."
+        ],
+        [
+          "Culpa",
+          "Exceso de responsabilidad, miedo al contacto y timidez inusual.",
+          "Responsabilidad fallida.",
+          "Reparación práctica (si es posible) o mental (si es necesario)."
+        ],
+        [
+          "Miedo",
+          "Alarmas activadas o bloqueo corporal.",
+          "Peligro (herramienta de supervivencia).",
+          "Seguridad y confianza progresiva."
+        ]
+      ]
+    }
+  ]
+}
