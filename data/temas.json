@@ -1,0 +1,16 @@
+{
+  "temas": [
+    {
+      "id": "campamentos",
+      "titulo": "Campamentos",
+      "asignatura": "Urbano vs. Pernocta",
+      "archivo": "./data/temas/campamentos.json"
+    },
+    {
+      "id": "integracion-social",
+      "titulo": "Integración social",
+      "asignatura": "Necesidades básicas y protocolos",
+      "archivo": "./data/temas/integracion-social.json"
+    }
+  ]
+}

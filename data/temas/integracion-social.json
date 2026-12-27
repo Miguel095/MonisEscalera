@@ -1,0 +1,115 @@
+{
+  "id": "integracion-social",
+  "titulo": "Estrategias de integración social en actividades de tiempo libre",
+  "asignatura": "Factores de exclusión, necesidades básicas y protocolos de intervención",
+  "bloques": [
+    {
+      "id": "causas-integracion",
+      "tipo": "lista",
+      "titulo": "Causas frecuentes que pueden requerir integración social",
+      "items": [
+        "Aspectos culturales o religiosos.",
+        "Orientación, sexo o género.",
+        "Traumas previos vinculados al contexto del campamento o a experiencias anteriores.",
+        "Discapacidad física, sensorial, intelectual o mental.",
+        "Diferencias educativas o ritmos distintos de aprendizaje.",
+        "Incorporación tardía (integrarse a mitad del campamento).",
+        "Estatus socioeconómico o situación familiar."
+      ]
+    },
+    {
+      "id": "necesidades-basicas",
+      "tipo": "secuencia",
+      "titulo": "Necesidades básicas: detección e intervención",
+      "items": [
+        {
+          "fase": "Sanidad",
+          "nota": "Se detecta observando carencias o complicaciones en la rutina o en las actividades.",
+          "puntos": [
+            "Intervención: recomendar atención a las familias o a servicios sociales si corresponde."
+          ]
+        },
+        {
+          "fase": "Afecto",
+          "nota": "Tanto el exceso de contacto físico como la evasión pueden ser señales de alerta.",
+          "puntos": [
+            "Mantener comunicación abierta y recordar que el afecto no depende solo del contacto físico.",
+            "Usar vías alternativas de confianza (escucha, validación, cercanía verbal) para procesos a largo plazo."
+          ]
+        },
+        {
+          "fase": "Educación",
+          "nota": "Se observa en conductas fuera de lo habitual, faltas de educación o brechas de competencia (lectura, escritura, dibujo, etc.).",
+          "puntos": [
+            "No perder la calma e intentar entender qué hay detrás de la conducta.",
+            "Usar convicción o encuadres lúdicos/psicológicos (por ejemplo, 'vamos a probar a...' o 'A que no te atreves a...').",
+            "Si falta competencia en una tarea concreta, dividir la actividad en roles para que el equipo ayude a que se sienta incluido."
+          ]
+        },
+        {
+          "fase": "Protección (sobreprotección y desprotección)",
+          "nota": "Incluye dos polos muy distintos que requieren lecturas distintas.",
+          "puntos": [
+            "Sobreprotección: se nota ante rutas, juegos o entornos con mínimo riesgo; se trabaja con ánimo, red de confianza y adaptación gradual.",
+            "Desprotección: más difícil de ver; puede asomar en mensajes indirectos o conductas extrañas. Valorar denuncia/activación de protocolos si hay indicios de maltrato."
+          ]
+        },
+        {
+          "fase": "Vivienda",
+          "nota": "Puede aflorar en conversaciones o en el manejo de pertenencias (por ejemplo, uso excesivo de ropa/objetos de hermanos o alteración del espacio personal).",
+          "puntos": [
+            "Favorecer la pertenencia al grupo pese a las diferencias y construir espacios seguros."
+          ]
+        },
+        {
+          "fase": "Actividad",
+          "nota": "Se aprecia cuando cuestan tareas físicas (caminar, nadar) o incluso funciones básicas como masticar.",
+          "puntos": [
+            "Adaptar dinámicas para que la persona pueda seguir el ritmo del grupo.",
+            "Escalar objetivos poco a poco según capacidad real y coordinar con la familia."
+          ]
+        },
+        {
+          "fase": "Ropa",
+          "nota": "Visible a simple vista, pero conviene fijarse en prendas fuera de temporada o tallas inadecuadas.",
+          "puntos": [
+            "Conocer recursos o centros de apoyo de ropa cercanos por si hicieran falta y recomendar a las familias."
+          ]
+        },
+        {
+          "fase": "Alimentación",
+          "nota": "Puede manifestarse como rechazo/asco, obsesión o escasez.",
+          "puntos": [
+            "Explorar el origen del bloqueo o la falta/exceso y priorizar el diálogo.",
+            "Combinar alimentos aceptados con otros nuevos de forma progresiva."
+          ]
+        },
+        {
+          "fase": "Ocio",
+          "nota": "Baja sociabilidad o desconocimiento de códigos y reglas implícitas del grupo.",
+          "puntos": [
+            "Explicar las dinámicas con detalle y crear actividades que den «excusas» naturales para interactuar."
+          ]
+        },
+        {
+          "fase": "Estabilidad",
+          "nota": "Necesidad muy subjetiva, condicionada por historia personal, prioridades y metas de cada persona."
+        }
+      ]
+    },
+    {
+      "id": "criterios-escucha-y-protocolo",
+      "tipo": "lista",
+      "titulo": "Otros criterios a tener en cuenta",
+      "items": [
+        "No suponer necesidades, comprobar antes de intervenir; intentar cubrir una necesidad inexistente puede generar problemas.",
+        "Lectura no literal y apoyos: el equipo de monitores y coordinación es la mayor figura para detectar señales. Buscar el mensaje de fondo sin bajar la guardia; si cuesta entenderse, usar pictogramas, dibujos o gestos.",
+        "Preguntas y crisis: preguntar ayuda, pero usar demasiado el recurso es peligroso y puede revictimizar. En crisis, priorizar comprensión, apoyo y escucha.",
+        "Revelación de abusos o conflictos graves: si eres la primera persona en recibir la confidencia, informar cuanto antes según protocolo y registrar solo lo recordado, es mejor que la versión que des esté incompleta a que tenga elementos inventados o supuestos.",
+        "Cuidado del equipo: las necesidades del monitorado también importan; hay que expresarlas y pedir apoyo.",
+        "Choque de necesidades en el grupo: resolver mediante diálogo; si no hay acuerdo, recurrir a la decisión de la mayoría.",
+        "Comunicación con familias 'tardío': ante quejas o presiones para saltarse normas, apoyarse en 'es el protocolo de intervención'."
+      ]
+    }
+  ]
+}

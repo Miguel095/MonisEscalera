@@ -1,14 +1,29 @@
 import { Vista } from "./Vista.js";
 
 export class VistaTemario extends Vista {
-  constructor(id = "temario", titulo = "Temario") {
+  constructor(id = "temario", titulo = "Temario", onCambiarTema = null) {
     super(id, titulo);
+    this.indice = [];
+    this.temaActivoId = null;
     this.tema = null;
     this.error = null;
+    this.onCambiarTema = onCambiarTema;
+  }
+
+  setIndice(temas, activoId = null) {
+    this.indice = Array.isArray(temas) ? temas : [];
+    if (activoId) this.temaActivoId = activoId;
   }
 
   setTema(tema) {
     this.tema = tema;
+    this.temaActivoId = tema?.id ?? this.temaActivoId;
+    this.error = null;
+  }
+
+  setCargando(temaId) {
+    this.temaActivoId = temaId;
+    this.tema = null;
     this.error = null;
   }
 
@@ -23,6 +38,25 @@ export class VistaTemario extends Vista {
     const wrap = document.createElement("section");
     wrap.className = "card";
 
+    if (this.indice.length > 0) {
+      const barra = document.createElement("div");
+      barra.className = "temario-bar";
+
+      for (const item of this.indice) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tema-pill";
+        btn.textContent = item.titulo;
+        btn.setAttribute("aria-pressed", item.id === this.temaActivoId ? "true" : "false");
+        btn.addEventListener("click", () => {
+          if (this.onCambiarTema) this.onCambiarTema(item.id);
+        });
+        barra.appendChild(btn);
+      }
+
+      wrap.appendChild(barra);
+    }
+
     const h1 = document.createElement("h1");
     h1.textContent = this.tema ? this.tema.titulo : this.titulo;
     wrap.appendChild(h1);
@@ -36,6 +70,7 @@ export class VistaTemario extends Vista {
 
     if (this.error) {
       const err = document.createElement("p");
+      err.className = "error-msg";
       err.textContent = this.error;
       wrap.appendChild(err);
       contenedor.appendChild(wrap);
@@ -94,11 +129,24 @@ export class VistaTemario extends Vista {
     } else if (bloque.tipo === "secuencia") {
       const ol = document.createElement("ol");
       ol.className = "secuencia";
+
       for (const item of bloque.items ?? []) {
         const li = document.createElement("li");
         const strong = document.createElement("strong");
         strong.textContent = item.fase ?? "";
         li.append(strong, item.nota ? ` — ${item.nota}` : "");
+
+        if (Array.isArray(item.puntos) && item.puntos.length > 0) {
+          const subUl = document.createElement("ul");
+          subUl.className = "subpuntos";
+          for (const punto of item.puntos) {
+            const subLi = document.createElement("li");
+            subLi.textContent = punto;
+            subUl.appendChild(subLi);
+          }
+          li.appendChild(subUl);
+        }
+
         ol.appendChild(li);
       }
       box.appendChild(ol);

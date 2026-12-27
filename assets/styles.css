@@ -127,3 +127,30 @@ body {
   padding: 0.85rem 0.95rem;
   line-height: 1.5;
 }
+.temario-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.tema-pill {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-elevated);
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+
+.tema-pill[aria-pressed="true"] {
+  border-color: var(--accent-hover);
+  background: var(--accent-soft);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.error-msg {
+  color: #ff8fa3;
+}

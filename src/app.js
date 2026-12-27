@@ -7,8 +7,12 @@ class App {
   constructor() {
     this.menuEl = document.getElementById("menu");
     this.appEl = document.getElementById("app");
+    this.indiceTemas = [];
+    this.cacheTemas = new Map();
 
-    this.vistaTemario = new VistaTemario("temario", "Temario");
+    this.vistaTemario = new VistaTemario("temario", "Temario", (temaId) => {
+      location.hash = `#temario/${temaId}`;
+    });
 
     this.vistas = [
       this.vistaTemario,
@@ -26,17 +30,19 @@ class App {
   }
 
   async iniciar() {
-    window.addEventListener("hashchange", () => this.renderRuta());
-    this.renderRuta(); // pinta "Cargando..." de inmediato
+    window.addEventListener("hashchange", () => this.sincronizarRuta());
 
     try {
-      const temaCampamentos = await Tema.desdeUrl("./data/temas/campamentos.json");
-      this.vistaTemario.setTema(temaCampamentos);
+      const res = await fetch("./data/temas.json");
+      if (!res.ok) throw new Error(`No se pudo cargar temas.json (${res.status})`);
+      const data = await res.json();
+      this.indiceTemas = Array.isArray(data.temas) ? data.temas : [];
+      this.vistaTemario.setIndice(this.indiceTemas);
     } catch (err) {
       this.vistaTemario.setError(err.message);
     }
 
-    this.renderRuta(); // repinta ya con los apuntes cargados
+    await this.sincronizarRuta();
   }
 
   irA(id) {
@@ -44,15 +50,39 @@ class App {
     location.hash = `#${existe ? id : this.vistas[0].id}`;
   }
 
-  obtenerVistaActiva() {
-    const hash = location.hash.replace(/^#/, "").split("/")[0];
-    return this.vistas.find((v) => v.id === hash) ?? this.vistas[0];
+  parsearHash() {
+    const limpio = location.hash.replace(/^#/, "");
+    const [vistaId, subId] = limpio.split("/");
+    const vista = this.vistas.find((v) => v.id === vistaId) ?? this.vistas[0];
+    return { vista, subId: subId || null };
   }
 
-  renderRuta() {
-    const vistaActiva = this.obtenerVistaActiva();
-    this.menu.render(vistaActiva.id);
-    vistaActiva.render(this.appEl);
+  async sincronizarRuta() {
+    const { vista, subId } = this.parsearHash();
+    this.menu.render(vista.id);
+
+    if (vista.id === "temario" && this.indiceTemas.length > 0) {
+      const entrada = this.indiceTemas.find((t) => t.id === subId) ?? this.indiceTemas[0];
+
+      if (this.cacheTemas.has(entrada.id)) {
+        this.vistaTemario.setTema(this.cacheTemas.get(entrada.id));
+        vista.render(this.appEl);
+        return;
+      }
+
+      this.vistaTemario.setCargando(entrada.id);
+      vista.render(this.appEl);
+
+      try {
+        const tema = await Tema.desdeUrl(entrada.archivo);
+        this.cacheTemas.set(entrada.id, tema);
+        this.vistaTemario.setTema(tema);
+      } catch (err) {
+        this.vistaTemario.setError(err.message);
+      }
+    }
+
+    vista.render(this.appEl);
   }
 }
 
