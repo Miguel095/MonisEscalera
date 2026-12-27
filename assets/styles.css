@@ -284,3 +284,9 @@ body {
   font-size: 0.9rem;
   cursor: pointer;
 }
+.form-indice-ayuda {
+  margin: 0.65rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  word-break: break-word;
+}

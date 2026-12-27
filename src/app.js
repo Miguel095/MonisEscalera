@@ -2,6 +2,7 @@ import { Menu } from "./ui/Menu.js";
 import { VistaPlaceholder } from "./ui/Vista.js";
 import { VistaTemario } from "./ui/VistaTemario.js";
 import { VistaJuegos } from "./ui/VistaJuegos.js";
+import { VistaAnadirJuego } from "./ui/VistaAnadirJuego.js";
 import { Tema } from "./models/Tema.js";
 import { Juego } from "./models/Juego.js";
 import { SelectorTema } from "./ui/SelectorTema.js";
@@ -36,6 +37,23 @@ class App {
         "Añadir juego",
         "Aquí irá la plantilla para documentar los juegos de clase."
       )
+    ];
+    this.vistaAnadirJuego = new VistaAnadirJuego(
+      "aportar",
+      "Añadir juego",
+      (juego) => {
+        this.vistaJuegos.juegos = [
+          juego,
+          ...this.vistaJuegos.juegos.filter((j) => j.id !== juego.id)
+        ];
+        location.hash = "#juegos";
+      }
+    );
+    
+    this.vistas = [
+      this.vistaTemario,
+      this.vistaJuegos,
+      this.vistaAnadirJuego
     ];
 
     const opcionesMenu = this.vistas.map((v) => ({
